@@ -1,0 +1,68 @@
+## Auto Reflection
+
+### 1. set up a Model:
+
+```swift
+class People: JSONNDModel {
+    var name = ""
+}
+```
+### 2. reflex JSON to Model automatic:
+
+```swift
+let data = "{\"name\": \"JohnLui\"}".dataUsingEncoding(NSUTF8StringEncoding)
+let json = JSONND.initWithData(data!)
+let people = People(JSONNDObject: json)
+
+print(people.name) // get "JohnLui"
+```
+
+### 3. something you need know
+
+auto reflection from JSON to Model need init value of every variable:
+
+```swift
+class People: JSONNDModel {
+    var name = ""
+    var number = 0
+    var array = [Int]()
+}
+```
+
+multi-level reflection need a init in init() function:
+
+```swift
+class TestModel: JSONNDModel {
+    var string = ""
+    var float: Float = 0.0
+    var int = 0
+    var array_values = [Int]()
+    var array = [ModelOnlyOneKey]()
+    var hey: Hey!
+    required init(JSONNDObject json: JSONND) {
+        super.init(JSONNDObject: json)
+        
+        for i in json["array_values"].arrayValue {
+            self.array_values.append(i.intValue)
+        }
+        for i in json["array"].arrayValue {
+            self.array.append(ModelOnlyOneKey(JSONNDObject: i))
+        }
+        self.hey = Hey(JSONNDObject: json["hey"])
+    }
+}
+class ModelOnlyOneKey: JSONNDModel {
+    var key = 0
+}
+class Hey: JSONNDModel {
+    var man: Man!
+    required init(JSONNDObject json: JSONND) {
+        super.init(JSONNDObject: json)
+        
+        self.man = Man(JSONNDObject: json["man"])
+    }
+}
+class Man: JSONNDModel {
+    var hello = false
+}
+```
