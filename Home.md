@@ -17,7 +17,7 @@ let people = People(JSONNDObject: json)
 print(people.name) // get "JohnLui"
 ```
 
-### 3. something you need know
+### 3. something you need to know
 
 auto reflection from JSON to Model need every variable in JSONNDModel class has a default value:
 
