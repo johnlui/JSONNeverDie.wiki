@@ -16,7 +16,18 @@ let people = People(JSONNDObject: json)
 print(people.name) // get "JohnLui"
 ```
 
-### 3. something you need to know
+### 3. custom mapping
+
+```swift
+class Good : JSONNDModel {
+    var des = ""
+    required init(JSONNDObject json: JSONND) {
+        super.init(JSONNDObject: json)
+        self.des = json["description"].stringValue
+    }
+}
+```
+### 4. something you need to know
 
 auto reflection from JSON to Model need every variable in JSONNDModel class has a default value:
 
