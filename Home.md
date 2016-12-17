@@ -44,7 +44,7 @@ multi-level reflection need a init in init() function:
 ```swift
 class TestModel: JSONNDModel {
     var string = ""
-    var float: Float = 0.0
+    var double = 0.0
     var int = 0
     var array_values = [Int]()
     var array = [ModelOnlyOneKey]()
