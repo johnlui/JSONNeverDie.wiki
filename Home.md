@@ -4,7 +4,7 @@
 
 ```swift
 class People: JSONNDModel {
-    var name = ""
+    @objc var name = ""
 }
 ```
 ### 2. reflex JSON to Model automatic:
@@ -20,7 +20,7 @@ print(people.name) // get "JohnLui"
 
 ```swift
 class Good : JSONNDModel {
-    var des = ""
+    @objc var des = ""
     required init(JSONNDObject json: JSONND) {
         super.init(JSONNDObject: json)
         self.des = json["description"].stringValue
@@ -33,9 +33,9 @@ auto reflection from JSON to Model need every variable in JSONNDModel class has 
 
 ```swift
 class People: JSONNDModel {
-    var name = ""
-    var number = 0
-    var array = [Int]()
+    @objc var name = ""
+    @objc var number = 0
+    @objc var array = [Int]()
 }
 ```
 
@@ -43,12 +43,12 @@ multi-level reflection need a init in init() function:
 
 ```swift
 class TestModel: JSONNDModel {
-    var string = ""
-    var double = 0.0
-    var int = 0
-    var array_values = [Int]()
-    var array = [ModelOnlyOneKey]()
-    var hey: Hey!
+    @objc var string = ""
+    @objc var double = 0.0
+    @objc var int = 0
+    @objc var array_values = [Int]()
+    @objc var array = [ModelOnlyOneKey]()
+    @objc var hey: Hey!
     required init(JSONNDObject json: JSONND) {
         super.init(JSONNDObject: json)
         
@@ -62,10 +62,10 @@ class TestModel: JSONNDModel {
     }
 }
 class ModelOnlyOneKey: JSONNDModel {
-    var key = 0
+    @objc var key = 0
 }
 class Hey: JSONNDModel {
-    var man: Man!
+    @objc var man: Man!
     required init(JSONNDObject json: JSONND) {
         super.init(JSONNDObject: json)
         
@@ -73,6 +73,6 @@ class Hey: JSONNDModel {
     }
 }
 class Man: JSONNDModel {
-    var hello = false
+    @objc var hello = false
 }
 ```
